@@ -123,10 +123,12 @@ class Admincontroller extends Controller
             ]);
        }
         public function Mtransfer (Request $request){
+             $currentAccountId = auth()->user()->account_id;
                   $request->validate([
                       'amount' => 'required|numeric|min:1|max:1000000'
                   ]);
                   User::where('account_id',$request->account_id)->increment('balance', $request->amount);
+                    User::where('account_id',$currentAccountId)->decrement('balance', $request->amount);
                     Transaction::create([
             'sender_name' => auth()->user()->name,
             'sender_id'=>auth()->user()->account_id,
@@ -135,6 +137,7 @@ class Admincontroller extends Controller
             'transaction_code' => Str::random(15),
             'receiver_id' => $request->account_id,
           ]);
+
                   return response()->json([
                     'message'=>true
                   ]);

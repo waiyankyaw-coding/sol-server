@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('account_id');
             $table->rememberToken();
             $table->timestamps();
-            $table->decimal('balance')->nullable();
+            $table->decimal('balance')->default(0);
             $table->string('image')->nullable();
             $table->string('location')->nullable();
         });
