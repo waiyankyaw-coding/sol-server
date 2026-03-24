@@ -45,6 +45,7 @@ class Admincontroller extends Controller
                ]);
      }
      public function Agent (Request $request) {
+
          $request->validate([
              'agentname' => 'required',
              'email' => 'required|unique:users,email',
@@ -58,6 +59,7 @@ class Admincontroller extends Controller
            'email' => $request->email,
            'password' => Hash::make($request->confirmpassword),
            'role' => 'agent',
+           'phone' => '000000000',
            'balance' => 0,
             'email_verified_at' => Carbon::now(),
             'account_id' => 'SOL-'.strtoupper(Str::random(10)),
